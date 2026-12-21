@@ -1,0 +1,170 @@
+#specimen .sp-board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 432px 448px 880px;
+  grid-template-rows: 392px 368px;
+  grid-template-areas: 'letter letter proof' 'mono rivers proof';
+  color: #10378f;
+  --rule: #10378f8c;
+  --line: 1.35px;
+  container-type: size;
+}
+#specimen .sp-board::before,
+#specimen .sp-board::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: var(--line);
+  background: var(--rule);
+  left: 0;
+}
+#specimen .sp-board::before { top: 0 }
+#specimen .sp-board::after { top: 100% }
+#specimen .sp-board > div {
+  --inset: 0px;
+  position: relative;
+  font: 500 22px/32px 'IBM Plex Mono', monospace;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  text-align: left;
+  min-width: 0;
+  min-height: 0;
+}
+#specimen .sp-board > div > span,
+#specimen .sp-size {
+  position: absolute;
+  left: var(--inset);
+  top: 32px;
+}
+#specimen .sp-letter {
+  grid-area: letter;
+  box-shadow: 0 var(--line) var(--rule);
+}
+#specimen .sp-mono { grid-area: mono }
+#specimen .sp-board .sp-rivers {
+  grid-area: rivers;
+  --inset: 48px;
+  box-shadow: inset var(--line) 0 var(--rule);
+}
+#specimen .sp-board .sp-print {
+  grid-area: proof;
+  --inset: 48px;
+  background: #e6e2d7;
+  box-shadow: inset var(--line) 0 var(--rule);
+}
+#specimen .sp-board svg {
+  position: absolute;
+  display: block;
+  top: 96px;
+  left: var(--inset);
+  width: 389px;
+  height: 208px;
+  overflow: visible;
+  fill: currentColor;
+  letter-spacing: 0;
+  max-width: none;
+}
+#specimen .sp-board .sp-letter svg {
+  width: 816px;
+  height: 228.48px;
+  top: 104px;
+}
+#specimen .sp-board .sp-print svg {
+  top: 152px;
+  width: 784px;
+  height: 448px;
+  box-shadow: 2px 9px 18px #291d171f, 1px 1px 3px #291d171f;
+}
+#specimen .sp-size {
+  display: flex;
+  top: 680px;
+  right: var(--inset);
+  justify-content: space-between;
+  font-size: 24px;
+  letter-spacing: 0;
+}
+#specimen .sp-mono text { font: 500 72px 'IBM Plex Mono', monospace }
+#specimen .sp-rivers text { font: italic 400 80px 'Literata', serif; letter-spacing: -.02em }
+#specimen .sp-guides {
+  fill: none;
+  stroke: #3484b4;
+  transition: opacity .42s cubic-bezier(.38,.01,.22,1);
+  pointer-events: none;
+}
+#specimen.clean .sp-guides { opacity: 0 }
+
+@media (max-aspect-ratio: 1/1) {
+  #specimen .sp-board {
+    --line: 1px;
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 27% 25% 48%;
+    grid-template-areas: 'letter letter' 'mono rivers' 'proof proof';
+  }
+  #specimen .sp-board > div {
+    --g: 1.6cqh;
+    --inset: 1cqw;
+    font-size: clamp(10px, min(3.35cqw, 2.6cqh), 20px);
+    line-height: 1.2;
+  }
+  #specimen .sp-board > div > span { top: var(--g) }
+  #specimen .sp-board .sp-rivers { --inset: 4cqw }
+  #specimen .sp-board .sp-print {
+    --card: min(92cqw, calc(63cqh - 3.5em));
+    --inset: calc((100% - var(--card)) / 2);
+    box-shadow: inset 0 var(--line) var(--rule);
+  }
+  #specimen .sp-board svg {
+    top: calc(50% + .6em + .5cqh);
+    transform: translateY(-50%);
+    width: min(45cqw, calc(38cqh - 2.25em));
+    height: auto;
+  }
+  #specimen .sp-board .sp-letter svg {
+    top: calc(50% + .6em + .5cqh);
+    left: 50%;
+    transform: translate(-51%, -50%);
+    width: min(95cqw, calc(72cqh - 4em));
+    height: auto;
+  }
+  #specimen .sp-board .sp-print svg {
+    top: 50%;
+    width: var(--card);
+    height: auto;
+    box-shadow: 1px 4px 8px #291d171f, 1px 1px 2px #291d171f;
+  }
+  #specimen .sp-board .sp-size { top: auto; bottom: var(--g); font-size: inherit }
+  #specimen .sp-guides path { vector-effect: non-scaling-stroke; stroke-width: .75px }
+  #specimen .sp-guides path[stroke-dasharray] { stroke-dasharray: 3 2 }
+
+  /* A wider portrait tablet can fit the proof beside the two text samples. */
+  @container (min-aspect-ratio: 9/10) {
+    #specimen .sp-board > div { position: absolute; --inset: 2cqw }
+    #specimen .sp-board .sp-letter {
+      grid-area: auto;
+      inset: 0 0 66% 0;
+    }
+    #specimen .sp-board .sp-letter svg { width: min(92cqw, calc(92cqh - 4em)) }
+    #specimen .sp-board .sp-mono,
+    #specimen .sp-board .sp-rivers {
+      grid-area: auto;
+      inset: 34% 64% 33% 0;
+    }
+    #specimen .sp-board .sp-rivers {
+      inset: 67% 64% 0 0;
+      box-shadow: inset 0 var(--line) var(--rule);
+    }
+    #specimen .sp-board svg { width: min(32cqw, calc(50cqh - 2.25em)) }
+    #specimen .sp-board .sp-print {
+      grid-area: auto;
+      inset: 34% 0 0 36%;
+      --card: min(57cqw, calc(87cqh - 3.5em));
+      --inset: calc((100% - var(--card)) / 2);
+      box-shadow: inset var(--line) var(--line) var(--rule);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #specimen .sp-guides { transition: none }
+}
