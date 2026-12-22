@@ -4,7 +4,7 @@
 (function () {
  const doc=document,root=doc.currentScript.closest('main');
  const remote=location.hostname==='alalzaremba-ux.github.io'?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/c3f75686beff6a253dae0ff3cd13ed305c429fc5':'';
- const mirrorFor=path=>path.includes('/decks/interweir/')?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/b161a0e64cce18d36053475c6a8fd5abd7598e0e':remote;
+ const mirrorFor=path=>remote&&(path.includes('/decks/vois/01')||path.includes('/decks/vois/tab.webp'))?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/ecb58435734fbab549d8a5f31c7f408b0eec791d':path.includes('/decks/interweir/')?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/b161a0e64cce18d36053475c6a8fd5abd7598e0e':remote;
  const starts=[0,13,23,31,43,54,66,82,95,107,115,127];
  let active=true,observer,opened=false,localOnly=false;
  // A slow connection to Pages can stall every thumbnail in the same queue.

@@ -3,7 +3,7 @@ import{r as e}from"./rolldown-runtime-C60lm6uB.js";import{i as t,r as n}from"./f
 (function () {
  const doc=document,root=doc.currentScript.closest('main');
  const remote=location.hostname==='alalzaremba-ux.github.io'?'${f}':'';
- const mirrorFor=path=>path.includes('/decks/interweir/')?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/b161a0e64cce18d36053475c6a8fd5abd7598e0e':remote;
+ const mirrorFor=path=>remote&&(path.includes('/decks/vois/01')||path.includes('/decks/vois/tab.webp'))?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/ecb58435734fbab549d8a5f31c7f408b0eec791d':path.includes('/decks/interweir/')?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/b161a0e64cce18d36053475c6a8fd5abd7598e0e':remote;
  const starts=${JSON.stringify(k.map(e=>e.start))};
  let active=true,observer,opened=false,localOnly=false;
  // A slow connection to Pages can stall every thumbnail in the same queue.
