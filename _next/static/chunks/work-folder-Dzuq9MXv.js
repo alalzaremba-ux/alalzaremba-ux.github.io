@@ -3,6 +3,7 @@ import{r as e}from"./rolldown-runtime-C60lm6uB.js";import{i as t,r as n}from"./f
 (function () {
  const doc=document,root=doc.currentScript.closest('main');
  const remote=location.hostname==='alalzaremba-ux.github.io'?'${f}':'';
+ const mirrorFor=path=>path.includes('/decks/interweir/')?'https://raw.githubusercontent.com/alalzaremba-ux/alalzaremba-ux.github.io/b161a0e64cce18d36053475c6a8fd5abd7598e0e':remote;
  const starts=${JSON.stringify(k.map(e=>e.start))};
  let active=true,observer,opened=false,localOnly=false;
  // A slow connection to Pages can stall every thumbnail in the same queue.
@@ -25,9 +26,9 @@ import{r as e}from"./rolldown-runtime-C60lm6uB.js";import{i as t,r as n}from"./f
   };
   if(set){
    copy.sizes=img.sizes;
-   copy.srcset=set.split(',').map(v=>remote+v.trim()).join(', ');
+   copy.srcset=set.split(',').map(v=>mirrorFor(v)+v.trim()).join(', ');
   }
-  copy.src=remote+source;
+  copy.src=mirrorFor(source)+source;
  }
  if(remote)setTimeout(()=>root.querySelectorAll('.mp-tabs img,.wf-feature img').forEach(rescue),2300);
  function observe(){
@@ -130,7 +131,7 @@ import{r as e}from"./rolldown-runtime-C60lm6uB.js";import{i as t,r as n}from"./f
    function retry(){if(!img.isConnected)return;clearTimeout(timer);img.onerror=null;localOnly=true;img.src=path}
    if(remote&&!localOnly){img.onerror=retry;timer=setTimeout(()=>{if(!img.complete)retry()},9500)}
    img.onload=()=>{if(img.isConnected)clearTimeout(timer)};
-   img.src=(localOnly?'':remote)+path;
+   img.src=(localOnly?'':mirrorFor(path))+path;
    box.onclick=()=>{
     stage.dataset.zoom=String(stage.dataset.zoom!=='true');
     stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
