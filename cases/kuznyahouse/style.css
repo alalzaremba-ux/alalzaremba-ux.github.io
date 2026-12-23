@@ -130,7 +130,7 @@ noscript{display:block;font-size:18px;margin:10%}
   .schedule button:hover svg{transform:translate(2px,-2px)}
   .flyer:not(.current):hover{box-shadow:-12rem 20rem 40rem #0d0302de}
 }
-@media (max-aspect-ratio:6/5),(max-width:760px){
+@media (max-aspect-ratio:6/5){
   :root{font-size:calc(100vw / 390);--shadow:-4rem 8rem 13rem #16070394,-1rem 2rem 3rem #160703a1}
   body{font-size:16.4rem;background:linear-gradient(#0a050380,#0a05030a 12%,#0a050305 36%,#0a050359 60%,#0a050399),url('art/portrait-930.webp') center top/100% 100%}
   main{height:100vh;height:100dvh;width:100%;min-height:728rem}
@@ -212,6 +212,28 @@ noscript{display:block;font-size:18px;margin:10%}
   .schedule{margin-top:35rem}
   [data-step="1"]:not(.on) .book{width:490rem;top:266rem}
 }
+@media (min-aspect-ratio: 1.201) and (max-height: 510px) {
+  header,#story,#actions,nav {left:70rem;width:638rem}
+  header {font-size:26rem;gap:20rem}
+  header a {font-size:28rem;gap:12rem}
+  header span {padding-left:20rem}
+  #story p {font-size:35rem;margin-top:34rem}
+  .eyebrow {font-size:26rem}
+  #actions,nav,[data-step="2"] nav {font-size:33rem}
+  #actions {gap:33rem;top:744rem}
+  #actions button,nav button {min-height:114rem}
+  nav {bottom:28rem}
+  nav span {font-size:25rem}
+  .exit {width:114rem;height:114rem;top:6rem;right:10rem}
+  .exit svg {width:54rem}
+  .schedule button {height:97rem}
+  .schedule {margin-top:70rem}
+}
+#cover-backup{position:absolute;inset:17% 6% 7%;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;font-size:clamp(15px,2.3vw,22px)}
+#cover-backup img{max-width:100%;max-height:48vh;border-radius:6px}
+#cover-backup a{text-decoration:underline;text-underline-offset:.25em}
+#cover-backup .retry{animation:show-retry 0s 4s both}
+@keyframes show-retry {from{visibility:hidden}to{visibility:visible}}
 @media(prefers-reduced-motion:reduce){
   *,*:after,*:before{transition:none!important;animation:none!important}
 }

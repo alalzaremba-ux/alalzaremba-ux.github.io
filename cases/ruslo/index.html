@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="./style.css?v=4">
 <link rel="stylesheet" href="./portrait.css?v=4">
 <link rel="stylesheet" href="./specimen.css">
-<script type="module" src="./case.js?v=4"></script>
-</head>
+<script type="module" src="./case.js?v=35"></script>
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Русло — Визитка студии картографии"><meta name="twitter:description" content="Визитка студии картографии. Найдите место слияния рек, переверните карточку и рассмотрите тиснение при боковом свете."><meta name="twitter:image" content="https://alalzaremba-ux.github.io/images/ruslo/cover.webp"><meta name="twitter:image:alt" content="Визитка студии картографии «Русло»"><meta property="og:url" content="https://alalzaremba-ux.github.io/cases/ruslo/"><meta property="og:image:alt" content="Визитка студии картографии «Русло»"></head>
 <body>
 <main id="case" aria-label="Русло. Визитка студии картографии" aria-roledescription="слайд-шоу">
 <section id="intro" class="live" aria-label="Русло">
@@ -32,7 +32,7 @@
   </div>
   <div class="shade"></div>
   <h1 class="sr">Русло</h1>
-  <button class="forward" data-to="2">Найти на карте</button>
+  <button class="forward" data-to="2">Найти устье Оки</button>
 </section>
 <section id="atlas" class="pale" inert aria-label="Карта и лицевая сторона">
   <div class="map-shadow"></div>
@@ -45,18 +45,18 @@
     <div class="north" aria-label="Север">С<img loading="lazy" src="./art/north.svg" alt=""><img loading="lazy" src="./art/east.svg" alt=""></div>
     <div class="scale" aria-hidden="true"><span>0</span><span>10</span><span>20 км</span></div>
     <p class="credit"><a href="https://registry.opendata.aws/geoglows-v2/" target="_blank" rel="noopener noreferrer" title="Речная сеть GEOGLOWS V2, адаптированная для визитки">GEOGLOWS V2</a>   /   <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
-    <button class="forward" data-to="3">Перенести на визитку</button>
+    <button class="forward" data-to="3">К визитке</button>
   </div>
   <div class="card-only" inert>
-    <div class="heading"><h2>С карты на бумагу</h2><p>При боковом свете на бумаге проступают притоки Оки и Волги.</p></div>
+    <div class="heading"><h2>С карты на бумагу</h2><p>При боковом свете проступают линии притоков Оки и Волги.</p></div>
     <button class="middle compare" data-to="2">Сравнить с картой</button>
-    <button class="forward" data-to="4">На оборот</button>
+    <button class="forward" data-to="4">Показать оборот</button>
   </div>
   <button class="spot" data-to="3" aria-label="Перенести точку на визитку"><img loading="lazy" alt="" src="./art/dot.svg"><img loading="lazy" alt="" src="./art/card-dot.svg"></button>
   <button class="back" data-to="1">К началу</button>
 </section>
 <section id="sides" inert aria-label="Две стороны">
-  <div class="heading"><h2>Две стороны</h2><p>Синяя точка на обороте стоит точно под салатовой.</p></div>
+  <div class="heading"><h2>Две стороны</h2><p>Синяя точка на обороте совпадает с салатовой на лицевой стороне.</p></div>
   <button class="plane" data-flip aria-label="Перевернуть визитку" aria-pressed="false"><span class="card"><img loading="lazy" src="./art/back.webp" alt="Оборот. Анна Майорова, ГИС-специалист, Нижний Новгород"><img loading="lazy" src="./art/front.webp" alt="Лицевая сторона. Русло, студия картографии"></span></button>
   <button class="back" data-to="3">С карты на бумагу</button>
   <button class="middle flip" data-flip aria-pressed="false"><img loading="lazy" src="./art/turn.svg" alt="">Перевернуть</button>
@@ -76,7 +76,7 @@
   <div class="shade"></div>
   <div class="caption"><h2>Слепое тиснение</h2></div>
   <div class="light-area" aria-hidden="true"></div>
-  <p class="hint">Проведите курсором по бумаге</p>
+  <p class="hint">Меняйте свет движением курсора</p>
   <div class="dial" role="group" aria-label="Направление света"><img loading="lazy" class="sun" src="./art/sun.svg" alt="">
     <button data-pos="0" aria-pressed="true">Слева</button><button data-pos="1" aria-pressed="false">Сверху</button><button data-pos="2" aria-pressed="false">Справа</button>
   </div>
@@ -86,7 +86,7 @@
 <section id="edge" inert aria-label="Салатовый срез">
   <img loading="lazy" class="edge-photo" src="./art/edge.webp" alt="Салатовые торцы визиток в стопке крупным планом">
   <div class="shade"></div>
-  <div class="caption"><h2>Салатовый срез</h2><p>Краска на торце повторяет цвет метки на карте.</p></div>
+  <div class="caption"><h2>Салатовый срез</h2><p>Срез визитки — в цвет метки на карте.</p></div>
   <button class="back" data-to="6">Тиснение</button><button class="forward" data-to="8">Визитка в руке</button>
 </section>
 <section id="hand" inert aria-label="Визитка в руке">
@@ -98,7 +98,7 @@
   <button class="back" data-to="7">К срезу</button><button class="forward" data-to="1">К началу</button>
 </section>
 </main>
-<a class="exit" href="/cases/print/#ruslo" aria-label="Вернуться в раздел «Печатный дизайн»" title="Печатный дизайн · Esc"></a>
+<a class="exit" href="/cases/print/#ruslo" aria-label="Вернуться в раздел «Печатная графика»" title="Печатная графика · Esc"></a>
 <span id="announce" class="sr" role="status" aria-live="polite"></span>
-<noscript><p>Для интерактивного просмотра включите JavaScript. <a href="/cases/print/#ruslo">Печатный дизайн</a></p></noscript>
+<noscript><p>Для интерактивного просмотра включите JavaScript. <a href="/cases/print/#ruslo">Печатная графика</a></p></noscript>
 </body></html>

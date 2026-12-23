@@ -3,7 +3,7 @@ import {renderMenu} from './food.js?v=4';
 const $ = s => document.querySelector(s);
 const main = $('#case'), scene = $('#scene'), story = $('#story'), actions = $('#actions'), nav = $('nav');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const small = matchMedia('(max-aspect-ratio: 6/5), (max-width: 760px)');
+const small = matchMedia('(max-aspect-ratio: 6/5)');
 const shows = [
   {title:'Starboy',slug:'starboy',date:'25.11.26',hour:'25 ноября　 /　 20:00',color:'#ff572d',
    copy:'Десять лет альбому The Weeknd. Слушаем его на виниле вместе с Егором Ежовым.'},
@@ -14,13 +14,13 @@ const shows = [
 ];
 const chapters = [
   null,
-  ['Что сегодня','играет?','Меню с афишей виниловых вечеров в Петербурге.','','Как устроено меню'],
-  ['Афиша','в кармане','Когда меняется программа, достаточно заменить вкладыш. Дата видна над краем меню.','К обложке','Выбрать вечер'],
-  ['Три вечера.','Одно меню.','','К карману','Выбери афишу'],
+  ['Что сегодня','играет?','Меню со сменной афишей виниловых вечеров в Петербурге.','','Как устроено меню'],
+  ['Афиша','в кармане','Для нового вечера достаточно сменить вкладыш. Дата видна над краем меню.','К обложке','Выбрать вечер'],
+  ['Три вечера.','Одно меню.','','К карману','Выберите афишу'],
   ['Кухня','и бар','Слева — блюда, справа — напитки.','К афише','После 22:30'],
-  ['Что заказать','после 22:30?','До 00:30 можно заказать блюда со звездой. В разделе RAW это устрица и тартар.','К развороту','К обложке'],
-  ['Окно','в букве «О»','Через вырез в обложке видна звезда на вкладыше.','После 22:30','К обороту'],
-  ['Афиша','на память','Афишу можно забрать с собой. На обороте — три строки для любимых песен.','К обложке','К финалу'],
+  ['Что заказать','после 22:30?','До 00:30 можно заказать блюда со звездой. В разделе RAW — устрицу и тартар.','К развороту','К обложке'],
+  ['Окно','в букве «О»','Через вырез в букве «О» видна звезда на афише.','После 22:30','К обороту'],
+  ['Афиша','на память','Афишу можно забрать. На обороте — три строки для названий любимых песен.','К обложке','К финалу'],
   ['Ещё одну','пластинку?','','К открытке','Сначала']
 ];
 let step = 1, choice = 0, detail = false, mode = '', state = false, gesture;
@@ -43,9 +43,9 @@ const icons = {
 const icon = id => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[id]+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Keep the original artwork available for large high-density screens.
 const variants = {
-  cover: [1152,1662,'(max-aspect-ratio: 6/5) 126vw, (max-width: 760px) 116vw, 59vw'],
-  spread: [2250,3860,'(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, 59vw'],
-  vinyl: [1440,2310,'(max-aspect-ratio: 6/5) 120vw, (max-width: 760px) 120vw, 64vw']
+  cover: [1152,1662,'(max-aspect-ratio: 6/5) 126vw, 59vw'],
+  spread: [2250,3860,'(max-aspect-ratio: 6/5) 92vw, 59vw'],
+  vinyl: [1440,2310,'(max-aspect-ratio: 6/5) 120vw, 64vw']
 };
 function source(file){
   const src='./art/'+file+'.webp';
@@ -90,7 +90,7 @@ function contents(){
     case 1:return btn('toggle',cover(),'focusable','Изменить масштаб обложки');
     case 2:return btn('toggle',cover(),'focusable','Вытянуть или вставить афишу');
     case 3:return shows.map(flyer).join('');
-    case 4:return '<div class="spread">'+pic('spread')+band+btn('kitchen','','','Читать кухню')+btn('bar','','','Читать бар')+'</div>'+gutter('420 × 297 мм');
+    case 4:return '<div class="spread">'+pic('spread')+band+btn('kitchen','','','Открыть меню блюд')+btn('bar','','','Открыть карту напитков')+'</div>'+gutter('420 × 297 мм');
     case 5:return '<div class="late-bg">'+record()+insert('small-poster paper')+'</div><div class="excerpt">'+pic('spread','kitchen-sheet')+band+btn('late','','','Показать все 19 блюд')+'</div>';
     case 6:return btn('toggle',cover(),'focusable','Раздвинуть или собрать обложку')+gutter('210 × 297 мм　　 /　　 Ø 23,1 мм');
     case 7:return cover(false)+btn('toggle','<span class="flip">'+insert('face')+insert('reverse',true)+'</span>','souvenir','Перевернуть афишу');
@@ -210,7 +210,7 @@ function menu(which){
     if(old){old.inert=true;old.classList.add('leaving');setTimeout(()=>old.remove(),350)}
   }else{
     old?.remove();
-    scene.insertAdjacentHTML('afterend','<section class="reader"><div class="reader-head"><span>'+ (mode==='late'?'19 блюд со звездой':dot+event.title+'　/　'+event.date)+'</span>Листай вниз '+icon('down')+'</div><div class="scroll" role="region" aria-label="Страница меню" tabindex="0">'+renderMenu(mode)+'</div></section>');
+    scene.insertAdjacentHTML('afterend','<section class="reader"><div class="reader-head"><span>'+ (mode==='late'?'19 блюд со звездой':dot+event.title+'　/　'+event.date)+'</span>Листайте вниз '+icon('down')+'</div><div class="scroll" role="region" aria-label="Страница меню" tabindex="0">'+renderMenu(mode)+'</div></section>');
     animate($('.reader'),[{opacity:0,transform:which==='late'?'translateY(12%) rotate(-4deg)':'translateY(3%)'},{opacity:1,translate:'0 0'}],460);
   }
   controls();
@@ -242,7 +242,7 @@ main.addEventListener('click',e=>{
   const cmd=button.dataset.act;
   run(cmd);
   if(fromKeyboard){
-    let to=mode?$('.scroll'):detail?$('.current'):button.isConnected?button:$('#actions button')||$('.flyer');
+    let to=mode?$('.scroll'):detail?$('.current'):button.isConnected?button:$('.schedule button')||$('#actions button')||nav.querySelector('button');
     to?.focus({preventScroll:true});
   }
 });
@@ -264,9 +264,22 @@ main.addEventListener('pointercancel',()=>gesture=null);
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
   if(e.key==='Escape'){
-    if(mode)menu('');else if(detail)gallery();else if(state)toggle(false);else location.href='/cases/print/';
-  }else if(e.key==='ArrowLeft') run('back');
-  else if(e.key==='ArrowRight') run('next');
+    if(mode){
+      const trigger=mode;
+      menu('');
+      $('#actions [data-act="'+trigger+'"]')?.focus({preventScroll:true});
+    }else if(detail){gallery();$('.schedule [data-act="show'+choice+'"]')?.focus({preventScroll:true})}
+    else if(state){toggle(false);$('#actions button')?.focus({preventScroll:true})}
+    else location.href='/cases/print/';
+  }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    const before=step,wasDetail=detail;
+    run(e.key==='ArrowLeft'?'back':'next');
+    if(step!==before||wasDetail!==detail){
+      e.preventDefault();
+      const target=$('.schedule button')||nav.querySelector('[data-act=next]');
+      target?.focus({preventScroll:true});
+    }
+  }
 });
 // Load in reading order. Do not compete with the first scene or
 // download a full menu and a record for visitors who only see the cover.
@@ -283,10 +296,11 @@ function warm(...files){
   }
 }
 function warmNext(){
-  if(step<=2)warm('base0','base1','base2','art','disc','star0','star1','star2','nola0','nola1','nola2');
+  if(step===2)warm('base0','base1','base2','art','disc','star0','star1','star2','nola0','nola1','nola2');
   if(step===2||step===3)warm('spread');
   if((step===3&&detail)||step===4)warm(event.slug,'vinyl');
   if(step===5||step===6)warm('card'+choice);
 }
 enter(1);
+document.querySelector('#cover-backup')?.remove();
 window.addEventListener('load',warmNext,{once:true});

@@ -7,27 +7,32 @@
 <title>Kuznyahouse — меню и афиши виниловых вечеров</title>
 <meta name="description" content="Концепция меню для Kuznyahouse на Новой Голландии. Выберите один из трёх вечеров, откройте меню и переверните афишу.">
 <meta property="og:title" content="Kuznyahouse — что сегодня играет?">
-<meta property="og:description" content="Меню с афишей виниловых вечеров в Петербурге. Интерактивная концепция.">
+<meta property="og:description" content="Меню со сменной афишей виниловых вечеров в Петербурге. Интерактивная концепция.">
 <meta property="og:image" content="https://alalzaremba-ux.github.io/images/kuznyahouse/cover.webp">
 <link rel="icon" href="./art/star0.webp">
-<link rel="preload" as="image" fetchpriority="high" imagesrcset="./art/cover-1152.webp 1152w, ./art/cover.webp 1662w" imagesizes="(max-aspect-ratio: 6/5) 126vw, (max-width: 760px) 116vw, 59vw">
+<link rel="preload" as="image" fetchpriority="high" imagesrcset="./art/cover-1152.webp 1152w, ./art/cover.webp 1662w" imagesizes="(max-aspect-ratio: 6/5) 126vw, 59vw">
 <link rel="preload" as="image" href="./art/starboy.webp" fetchpriority="high">
 <link rel="preload" as="image" href="./art/navy-810.webp">
 <link rel="modulepreload" href="./food.js?v=4">
 <link rel="modulepreload" href="./menu.js">
 <link rel="stylesheet" href="./fonts/fonts.css">
-<link rel="stylesheet" href="./style.css?v=5">
+<link rel="stylesheet" href="./style.css?v=34">
 <link rel="stylesheet" href="./food.css">
-<script type="module" src="./case.js?v=5"></script>
-</head>
+<script type="module" src="./case.js?v=35"></script>
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kuznyahouse — что сегодня играет?"><meta name="twitter:description" content="Меню со сменной афишей виниловых вечеров в Петербурге. Интерактивная концепция."><meta name="twitter:image" content="https://alalzaremba-ux.github.io/images/kuznyahouse/cover.webp"><meta name="twitter:image:alt" content="Меню и афиша винилового вечера Kuznyahouse"><meta property="og:url" content="https://alalzaremba-ux.github.io/cases/kuznyahouse/"><meta property="og:image:alt" content="Меню и афиша винилового вечера Kuznyahouse"></head>
 <body>
 <main id="case" data-step="1">
   <div id="scene"></div>
-  <header><a href="/cases/print/" title="К печатному дизайну" aria-label="Вернуться в раздел «Печатный дизайн»"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff572d" d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0"/></svg>Kuznyahouse</a><span>Новая Голландия</span></header>
-  <a class="exit" href="/cases/print/" title="К печатному дизайну" aria-label="Закрыть кейс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.6"/></svg></a>
+  <header><a href="/cases/print/" title="К печатной графике" aria-label="Вернуться в раздел «Печатная графика»"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff572d" d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0"/></svg>Kuznyahouse</a><span>Новая Голландия</span></header>
+  <a class="exit" href="/cases/print/" title="К печатной графике" aria-label="Закрыть кейс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="1.6"/></svg></a>
   <section id="story" aria-live="polite"></section>
   <section id="actions" aria-label="Действия"></section>
   <nav aria-label="По кейсу"></nav>
-  <noscript><img src="/images/kuznyahouse/cover.webp" alt="Обложка меню Kuznyahouse"><p>Для интерактивной версии включите JavaScript.</p></noscript>
+  <section id="cover-backup" aria-label="Меню Kuznyahouse">
+    <img src="/portfolio-v3/kuznyahouse-480.webp" width="480" style="height:auto;object-fit:contain" alt="Меню со сменной афишей винилового вечера">
+    <a href="/cases/print/">К печатной графике</a>
+    <a href="./" class="retry">Загрузить интерактивную версию ещё раз</a>
+    <noscript>Для интерактивной версии включите JavaScript.</noscript>
+  </section>
 </main>
 </body></html>

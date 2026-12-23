@@ -12,7 +12,7 @@ const portrait=matchMedia('(max-aspect-ratio: 1/1)');
 function fit(){
  root.style.setProperty('--fit',Math.min(innerWidth/1920,innerHeight/1080));
  const touch=matchMedia('(pointer:coarse)').matches || portrait.matches;
- $('.hint').textContent=touch?'Проведите пальцем по бумаге':'Проведите курсором по бумаге';
+ $('.hint').textContent=touch?'Меняйте свет движением пальца':'Меняйте свет движением курсора';
  if(portrait.matches){
    const style=getComputedStyle($('.sheet .face'));
    const ratio=parseFloat(style.width)/1344/(parseFloat(getComputedStyle($('.map')).width)/1920)*1.2/.745;
@@ -81,7 +81,7 @@ function navigate(number,init=false){
  $('#announce').textContent=status;
  document.title=number===1?'Русло — Визитка студии картографии':'Русло — '+words[number]+' · Визитка студии картографии';
  if(!init)history.replaceState(null,'',location.pathname+location.search+(number>1?'#'+number:''));
- if(!init&&document.activeElement?.closest('[inert]'))document.activeElement.blur();
+ 
 }
 function fromHash(){const step=Number(location.hash.slice(1));navigate(Number.isInteger(step)&&step>=1&&step<=8?step:1,true)}
 window.addEventListener('hashchange',fromHash);
@@ -132,11 +132,18 @@ root.addEventListener('pointerup',e=>{
 root.addEventListener('click',e=>{
  const el=e.target.closest('button');
  if(!el||el.closest('[inert]')||ignoreClickUntil>performance.now())return;
- if(el.dataset.to)navigate(Number(el.dataset.to));
+ if(el.dataset.to){
+   navigate(Number(el.dataset.to));
+   if(e.detail===0)focusNext();
+ }
  else if(el.hasAttribute('data-flip'))flip();
  else if(el.matches('.grid'))toggleGrid();
  else if(el.hasAttribute('data-pos'))changeLight(+el.dataset.pos);
 });
+function focusNext(){
+ const focusable=Array.from(pages[current].querySelectorAll('.forward')).find(el=>!el.closest('[inert]'));
+ focusable?.focus({preventScroll:true});
+}
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
  const key=e.key;
@@ -144,11 +151,13 @@ document.addEventListener('keydown',e=>{
  if(key===' '&&e.target.closest('button,a'))return;
  if(!['ArrowLeft','ArrowRight','PageUp','PageDown','Home','End',' '].includes(key))return;
  e.preventDefault();
+ const prev=current;
  if(key==='Home')navigate(1);
  else if(key==='End')navigate(8);
  else if(key===' '&&current===4)flip();
  else if(key===' '&&current===5)toggleGrid();
  else if(key===' '&&current===6)changeLight((Number($('.paper').dataset.light)+1)%3);
  else navigate(current+(['ArrowLeft','PageUp'].includes(key)?-1:1));
+ if(prev!==current)focusNext();
 });
 
