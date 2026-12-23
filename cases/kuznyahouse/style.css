@@ -60,8 +60,7 @@ nav span{font:500 22rem/1 var(--mono);letter-spacing:.01em;white-space:pre}
 .book .sheet{top:.3%;box-shadow:0 3rem 0 #251d17,0 6rem 0 #12182b,var(--shadow)}
 .book .front{filter:drop-shadow(-1rem 4rem 4rem #11070088)}
 .book .insert{inset:-4.72% auto auto 43.683%;width:45.714%;height:72.727%;transition:transform var(--travel)}
-.issue-date{display:block;position:absolute;right:2.25%;top:95.1111%;width:29%;height:auto;fill:#101d39;font:500 28px/1 var(--mono);letter-spacing:0;pointer-events:none}
-.issue-date.verso{top:90.5556%}
+.issue-date{display:block;position:absolute;inset:0;width:100%;height:100%;fill:#101d39;font:500 28px/1 var(--mono);letter-spacing:0;pointer-events:none}
 .postcard{display:block;position:relative;width:100%}
 .paper,.spread,.excerpt,.scroll{box-shadow:var(--shadow)}
 .paper:after,.excerpt:after,.spread:after,.flip:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(74deg,#ffe0b222 4%,transparent 55%,#52140018 96%)}

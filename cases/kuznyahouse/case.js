@@ -61,13 +61,15 @@ function pic(file,cl=''){
 const btn = (cmd,label,cl='',aria='') => '<button type="button" data-act="'+cmd+'" class="'+cl+'" '+(aria?'aria-label="'+aria+'"':'')+'>'+label+'</button>';
 const dot = '<b class="dot"></b>';
 const record = () => '<span class="record">'+pic('vinyl')+'<span class="label"><i>'+event.title+'</i><i>KH　/　0'+(choice+1)+'</i><i>А</i><i>33⅓</i>'+pic('star'+choice)+'</span></span>';
-// The insert is printed at 800 × 1800. Keep the date aligned with the city
-// on both sides, even when the whole sheet is scaled, slid or turned over.
+// The front already shows the date above the pocket. The back carries
+// one date beside the city. All print coordinates are in 800 × 1800 units.
 function dateLine(show, back=false){
-  const paper = back ? '#f7eed9' : show.slug==='nola' ? '#ffcf50' : show.color;
-  return '<svg class="issue-date'+(back?' verso':'')+'" aria-hidden="true" viewBox="0 0 232 62">'+
-    '<rect width="232" height="62" fill="'+paper+'"/>'+
-    '<text x="210" y="40" text-anchor="end">'+show.date+'</text></svg>';
+  const paper = show.slug==='nola' ? '#ffcf50' : show.color;
+  const footer = back
+    ? '<g fill="#f7eed9"><rect x="565" y="24" width="218" height="66"/><rect x="550" y="1630" width="232" height="62"/></g>'+
+      '<text x="760" y="1670" text-anchor="end">'+show.date+'</text>'
+    : '<rect x="550" y="1712" width="232" height="62" fill="'+paper+'"/>';
+  return '<svg class="issue-date" aria-hidden="true" viewBox="0 0 800 1800" preserveAspectRatio="none">'+footer+'</svg>';
 }
 function insert(cl,back=false){
   return '<span class="'+cl+'">'+pic(back?'card'+choice:event.slug)+dateLine(event,back)+'</span>';
