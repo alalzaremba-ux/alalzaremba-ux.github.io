@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Русло — Место встречи · Визитка студии картографии</title>
-<meta name="description" content="Концепт визитки для студии картографии «Русло». На карте Нижнего Новгорода Ока впадает в Волгу. На визитке это место отмечено салатовой точкой.">
+<title>Русло — Визитка студии картографии</title>
+<meta name="description" content="Визитка для студии картографии «Русло». На карте Нижнего Новгорода Ока впадает в Волгу. На визитке это место отмечено салатовой точкой.">
 <meta name="theme-color" content="#0a101e">
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://alalzaremba-ux.github.io/cases/ruslo/">
-<meta property="og:title" content="Русло — Место встречи">
-<meta property="og:description" content="Визитка студии картографии. Найдите Стрелку, переверните карточку и рассмотрите тиснение при боковом свете.">
+<meta property="og:title" content="Русло — Визитка студии картографии">
+<meta property="og:description" content="Визитка студии картографии. Найдите место слияния рек, переверните карточку и рассмотрите тиснение при боковом свете.">
 <meta property="og:image" content="https://alalzaremba-ux.github.io/images/ruslo/cover.webp">
 <link rel="icon" href="./art/dot.svg">
 <link rel="preload" as="image" fetchpriority="high" media="(max-aspect-ratio: 1/1)" imagesrcset="./art/stack-mobile-960.webp 960w, ./art/stack-mobile.webp 1080w" imagesizes="100vw">
@@ -18,30 +18,30 @@
 <link rel="preload" href="./fonts/literata-cyrillic-italic.woff2" as="font" crossorigin>
 <link rel="preload" href="./fonts/golos-text-cyrillic-wght-normal.woff2" as="font" crossorigin>
 <link rel="stylesheet" href="./fonts/fonts.css">
-<link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="./portrait.css">
+<link rel="stylesheet" href="./style.css?v=4">
+<link rel="stylesheet" href="./portrait.css?v=4">
 <link rel="stylesheet" href="./specimen.css">
-<script type="module" src="./case.js?v=2"></script>
+<script type="module" src="./case.js?v=4"></script>
 </head>
 <body>
-<main id="case" aria-label="Русло. Концепт визитки" aria-roledescription="слайд-шоу">
-<section id="intro" class="live" aria-label="Место встречи">
+<main id="case" aria-label="Русло. Визитка студии картографии" aria-roledescription="слайд-шоу">
+<section id="intro" class="live" aria-label="Русло">
   <div class="opening photo">
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="./art/stack-mobile-960.webp 960w, ./art/stack-mobile.webp 1080w" sizes="100vw"><img src="./art/stack.webp" srcset="./art/stack-1920.webp 1920w, ./art/stack.webp 2400w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh" fetchpriority="high" alt="Стопка синих визиток с салатовым срезом на карте Нижнего Новгорода"></picture>
-    <button class="spot" data-to="2" aria-label="Найти Стрелку на карте"><img src="./art/cover-dot.svg" alt=""></button>
+    <button class="spot" data-to="2" aria-label="Найти место слияния рек на карте"><img src="./art/cover-dot.svg" alt=""></button>
   </div>
   <div class="shade"></div>
-  <div class="caption"><h1>Место встречи</h1><p class="meta">РУСЛО    /    КОНЦЕПТ ВИЗИТКИ</p></div>
+  <h1 class="sr">Русло</h1>
   <button class="forward" data-to="2">Найти на карте</button>
 </section>
-<section id="atlas" class="pale" inert aria-label="Стрелка и лицевая сторона">
+<section id="atlas" class="pale" inert aria-label="Карта и лицевая сторона">
   <div class="map-shadow"></div>
   <div class="sheet">
     <img loading="lazy" class="map" src="./art/atlas.webp" alt="Ока впадает в Волгу у Нижнего Новгорода">
     <img loading="lazy" class="face" src="./art/face.webp" alt="На лицевой стороне визитки сходятся Ока и Волга">
   </div>
   <div class="map-only">
-    <div class="legend"><h2>Стрелка</h2><p>Здесь Ока впадает в Волгу.</p><p class="coords">56.337° N   43.979° E</p></div>
+    <div class="legend"><h2>Здесь Ока<br> впадает в Волгу</h2><p class="coords">56.337° N   43.979° E</p></div>
     <div class="north" aria-label="Север">С<img loading="lazy" src="./art/north.svg" alt=""><img loading="lazy" src="./art/east.svg" alt=""></div>
     <div class="scale" aria-hidden="true"><span>0</span><span>10</span><span>20 км</span></div>
     <p class="credit"><a href="https://registry.opendata.aws/geoglows-v2/" target="_blank" rel="noopener noreferrer" title="Речная сеть GEOGLOWS V2, адаптированная для визитки">GEOGLOWS V2</a>   /   <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
@@ -52,7 +52,7 @@
     <button class="middle compare" data-to="2">Сравнить с картой</button>
     <button class="forward" data-to="4">На оборот</button>
   </div>
-  <button class="spot" data-to="3" aria-label="Перенести Стрелку на визитку"><img loading="lazy" alt="" src="./art/dot.svg"><img loading="lazy" alt="" src="./art/card-dot.svg"></button>
+  <button class="spot" data-to="3" aria-label="Перенести точку на визитку"><img loading="lazy" alt="" src="./art/dot.svg"><img loading="lazy" alt="" src="./art/card-dot.svg"></button>
   <button class="back" data-to="1">К началу</button>
 </section>
 <section id="sides" inert aria-label="Две стороны">
@@ -63,7 +63,7 @@
   <button class="forward" data-to="5">Шрифт и сетка</button>
 </section>
 <section id="types" class="pale" inert aria-label="Шрифт и сетка">
-  <div class="heading"><h2>Шрифт и сетка</h2><p>У букв разная ширина, у цифр в координатах — одинаковая.</p></div>
+  <div class="heading"><h2>Шрифт и сетка</h2></div>
   <div id="specimen"><img loading="lazy" class="guide" src="./art/lines.svg" alt=""></div>
   <button class="back" data-to="4">Две стороны</button>
   <button class="middle grid" aria-pressed="true" aria-controls="specimen"><img loading="lazy" src="./art/grid.svg" alt=""><span>Скрыть сетку</span></button>
@@ -71,10 +71,10 @@
 </section>
 <section id="light" inert aria-label="Слепое тиснение">
   <div class="paper" data-light="0">
-    <img loading="lazy" src="./art/paper0.webp" alt="Тиснёные линии притоков на синей бумаге"><img loading="lazy" src="./art/paper1.webp" alt=""><img loading="lazy" src="./art/paper2.webp" alt="">
+    <img loading="lazy" src="./art/paper0.webp" alt="Тиснёные линии притоков на синей бумаге"><img loading="lazy" src="./art/paper1.webp?v=4" alt=""><img loading="lazy" src="./art/paper2.webp" alt="">
   </div>
   <div class="shade"></div>
-  <div class="caption"><h2>Слепое тиснение</h2><p>Притоки вдавлены в бумагу без краски.</p></div>
+  <div class="caption"><h2>Слепое тиснение</h2></div>
   <div class="light-area" aria-hidden="true"></div>
   <p class="hint">Проведите курсором по бумаге</p>
   <div class="dial" role="group" aria-label="Направление света"><img loading="lazy" class="sun" src="./art/sun.svg" alt="">

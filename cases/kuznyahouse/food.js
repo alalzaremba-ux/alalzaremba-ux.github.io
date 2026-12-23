@@ -6,8 +6,8 @@ const late = kitchen
   .filter(group => group.rows.length);
 
 const labels = {
-  kitchen: ['КУХНЯ', 'СТОРОНА А'],
-  bar: ['БАР', 'СТОРОНА Б'],
+  kitchen: ['КУХНЯ', ''],
+  bar: ['БАР', ''],
   late: ['КУХНЯ', 'ПТ  +  СБ<br>22:30–00:30']
 };
 

@@ -6,7 +6,7 @@ const guide=board.querySelector('.guide');
 specimen(board);
 board.append(guide);
 const pages=[null,$('#intro'),atlas,atlas,$('#sides'),$('#types'),$('#light'),$('#edge'),$('#hand')];
-const words=['','Место встречи','Стрелка','С карты на бумагу','Две стороны','Шрифт и сетка','Слепое тиснение','Салатовый срез','Визитка в руке'];
+const words=['','Русло','Здесь Ока впадает в Волгу','С карты на бумагу','Две стороны','Шрифт и сетка','Слепое тиснение','Салатовый срез','Визитка в руке'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const portrait=matchMedia('(max-aspect-ratio: 1/1)');
 function fit(){
@@ -29,7 +29,7 @@ function showMapSide(card,animate){
  atlas.querySelector('.card-only').inert=!card;
  const spot=atlas.querySelector('.spot');
  spot.dataset.to=card?2:3;
- spot.setAttribute('aria-label',card?'Сравнить с картой':'Перенести Стрелку на визитку');
+ spot.setAttribute('aria-label',card?'Сравнить с картой':'Перенести точку на визитку');
  if(!animate){void atlas.offsetWidth;atlas.classList.remove('jump')}
 }
 // Hidden slides stay lazy. Prepare the next slide once the current one is ready.
@@ -79,7 +79,7 @@ function navigate(number,init=false){
  if(number!==1||document.readyState==='complete')warmNext();
  const status=words[number]+', экран '+number+' из 8';
  $('#announce').textContent=status;
- document.title='Русло — '+words[number]+' · Визитка студии картографии';
+ document.title=number===1?'Русло — Визитка студии картографии':'Русло — '+words[number]+' · Визитка студии картографии';
  if(!init)history.replaceState(null,'',location.pathname+location.search+(number>1?'#'+number:''));
  if(!init&&document.activeElement?.closest('[inert]'))document.activeElement.blur();
 }
@@ -89,6 +89,7 @@ window.addEventListener('load',warmNext,{once:true});
 fromHash();
 
 function flip(){
+ $('#sides').classList.add('turned');
  const f=$('.plane').getAttribute('aria-pressed')!=='true';
  document.querySelectorAll('[data-flip]').forEach(n=>n.setAttribute('aria-pressed',String(f)));
  $('#announce').textContent=f?'Лицевая сторона, карта':'Оборот, контакты';

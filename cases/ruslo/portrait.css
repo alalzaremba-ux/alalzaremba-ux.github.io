@@ -7,7 +7,7 @@
   .heading{top:var(--top);left:var(--pad);right:var(--pad);display:block;height:auto}
   .heading h2{font-size:clamp(25px,min(8.1vw,5.3dvh),60px)}
   .heading p{padding-top:clamp(8px,1.7dvh,20px);max-width:32em;text-wrap:balance}
-  .caption,#intro .caption{left:var(--pad);right:var(--pad);top:auto;gap:12px;bottom:calc(var(--foot) + clamp(96px,13dvh,155px))}
+  .caption{left:var(--pad);right:var(--pad);top:auto;gap:12px;bottom:calc(var(--foot) + clamp(96px,13dvh,155px))}
   .caption p{max-width:28em;text-wrap:balance}
   .meta{font-size:clamp(11px,3.35vw,20px);line-height:1.55;white-space:normal;word-spacing:.19em}
   .back,.forward,.middle{top:auto;bottom:var(--foot);height:clamp(46px,7.4dvh,76px);font-size:var(--nav);gap:1.8vw;line-height:1.15;white-space:normal;text-wrap:balance;max-width:51%}
@@ -34,7 +34,7 @@
   .map-only:after{height:28%;background:linear-gradient(transparent,var(--paper) 45%)}
   .north{top:calc(var(--top) + 28px);left:auto;right:var(--pad);transform:scale(.48);transform-origin:100% 0%}
   .legend{top:var(--top);left:var(--pad);font-size:var(--lead);line-height:1.28;gap:1.7dvh}
-  .legend h2{font-size:clamp(40px,min(13vw,8dvh),84px);line-height:1.2}
+  .legend h2{font-size:clamp(24px,min(8.8vw,5.9dvh),68px);line-height:1.14}
   .coords{font-size:.8em;line-height:1.3}
   .scale,.credit{top:auto;bottom:calc(var(--foot) + 12dvh);font-size:clamp(10px,2.7vw,17px);line-height:1.2}
   .credit{right:var(--pad);left:auto}
@@ -69,7 +69,7 @@
 }
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:7/10){
   .photo.opening{width:88dvh;height:156.44dvh;left:50%;transform:translateX(-50%);top:-27dvh}
-  #intro .caption,#hand .caption,#edge .caption{bottom:calc(var(--foot) + 9.6dvh);gap:6px}
+  #hand .caption,#edge .caption{bottom:calc(var(--foot) + 9.6dvh);gap:6px}
   .heading h2{font-size:4.8dvh}
   #atlas{--cw:78vw;--mw:110vw;--zoom-ratio:1.62;--cy:51dvh}
   .plane{width:78%;left:11%;top:51%}
@@ -81,7 +81,7 @@
   #specimen{top:128px}
   .legend{gap:8px}
   .middle{bottom:calc(var(--foot) + 9dvh)}
-  .caption,#intro .caption{bottom:calc(var(--foot) + 82px)}
+  .caption{bottom:calc(var(--foot) + 82px)}
 }
 @media(orientation:landscape) and (max-height:650px){
   .exit{top:4px;right:5px;width:26px;height:26px}

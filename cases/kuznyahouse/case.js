@@ -1,4 +1,4 @@
-import {renderMenu} from './food.js';
+import {renderMenu} from './food.js?v=4';
 
 const $ = s => document.querySelector(s);
 const main = $('#case'), scene = $('#scene'), story = $('#story'), actions = $('#actions'), nav = $('nav');
@@ -17,9 +17,9 @@ const chapters = [
   ['Что сегодня','играет?','Меню с афишей виниловых вечеров в Петербурге.','','Как устроено меню'],
   ['Афиша','в кармане','Когда меняется программа, достаточно заменить вкладыш. Дата видна над краем меню.','К обложке','Выбрать вечер'],
   ['Три вечера.','Одно меню.','','К карману','Выбери афишу'],
-  ['Кухня','и бар','Слева — блюда, справа — напитки. Две половины пластинки сходятся на сгибе.','К афише','После 22:30'],
+  ['Кухня','и бар','Слева — блюда, справа — напитки.','К афише','После 22:30'],
   ['Что заказать','после 22:30?','До 00:30 можно заказать блюда со звездой. В разделе RAW это устрица и тартар.','К развороту','К обложке'],
-  ['Окно','в букве «О»','Вырез в верхнем листе открывает звезду на афише. Нижний лист остаётся целым. На нём меню.','После 22:30','К обороту'],
+  ['Окно','в букве «О»','Через вырез в обложке видна звезда на вкладыше.','После 22:30','К обороту'],
   ['Афиша','на память','Афишу можно забрать с собой. На обороте — три строки для любимых песен.','К обложке','К финалу'],
   ['Ещё одну','пластинку?','','К открытке','Сначала']
 ];
@@ -61,23 +61,38 @@ function pic(file,cl=''){
 const btn = (cmd,label,cl='',aria='') => '<button type="button" data-act="'+cmd+'" class="'+cl+'" '+(aria?'aria-label="'+aria+'"':'')+'>'+label+'</button>';
 const dot = '<b class="dot"></b>';
 const record = () => '<span class="record">'+pic('vinyl')+'<span class="label"><i>'+event.title+'</i><i>KH　/　0'+(choice+1)+'</i><i>А</i><i>33⅓</i>'+pic('star'+choice)+'</span></span>';
-const cover = (insert=true) => '<span class="book">'+pic('navy-810','sheet')+(insert?pic(event.slug,'insert paper'):'')+pic('cover','front')+'</span>';
+// The insert is printed at 800 × 1800. Keep the date aligned with the city
+// on both sides, even when the whole sheet is scaled, slid or turned over.
+function dateLine(show, back=false){
+  const paper = back ? '#f7eed9' : show.slug==='nola' ? '#ffcf50' : show.color;
+  return '<svg class="issue-date'+(back?' verso':'')+'" aria-hidden="true" viewBox="0 0 232 62">'+
+    '<rect width="232" height="62" fill="'+paper+'"/>'+
+    '<text x="210" y="40" text-anchor="end">'+show.date+'</text></svg>';
+}
+function insert(cl,back=false){
+  return '<span class="'+cl+'">'+pic(back?'card'+choice:event.slug)+dateLine(event,back)+'</span>';
+}
+// A common vector heading for the full menu and its left page.
+const band = '<span class="menu-band" aria-hidden="true"><svg viewBox="-320 10 640 193" preserveAspectRatio="none" fill="none" stroke="#101d39">'+
+  Array.from({length:8},(_,i)=>'<circle cy="483.8" r="'+(400.3-i*16.5)+'" stroke-width="'+(3.3+i*.34)+'"/>').join('')+
+  '</svg></span>';
+const cover = (withInsert=true) => '<span class="book">'+pic('navy-810','sheet')+(withInsert?insert('insert paper'):'')+pic('cover','front')+'</span>';
 const flyer = (e,i) => btn('show'+i, pic('base'+i)+
   (i===0 ? '<span class="swirl">'+pic('art')+'</span>' :
    i===1 ? '<span class="stripes">'+pic('disc')+'</span>' :
    [0,1,2].map(n=>pic('nola'+n,'word w'+n)).join('')) +
-   pic('star'+i,'symbol'),'flyer paper f'+i,e.title+' — открыть афишу');
+   pic('star'+i,'symbol')+dateLine(e),'flyer paper f'+i,e.title+' — открыть афишу');
 const gutter = t => '<div class="size">'+t+'</div>';
 function contents(){
   switch(step){
     case 1:return btn('toggle',cover(),'focusable','Изменить масштаб обложки');
     case 2:return btn('toggle',cover(),'focusable','Вытянуть или вставить афишу');
     case 3:return shows.map(flyer).join('');
-    case 4:return '<div class="spread">'+pic('spread')+btn('kitchen','','','Читать кухню')+btn('bar','','','Читать бар')+'</div>'+gutter('420 × 297 мм');
-    case 5:return '<div class="late-bg">'+record()+pic(event.slug,'small-poster paper')+'</div><div class="excerpt">'+pic('spread','kitchen-sheet')+btn('late','','','Показать все 19 блюд')+'</div>';
+    case 4:return '<div class="spread">'+pic('spread')+band+btn('kitchen','','','Читать кухню')+btn('bar','','','Читать бар')+'</div>'+gutter('420 × 297 мм');
+    case 5:return '<div class="late-bg">'+record()+insert('small-poster paper')+'</div><div class="excerpt">'+pic('spread','kitchen-sheet')+band+btn('late','','','Показать все 19 блюд')+'</div>';
     case 6:return btn('toggle',cover(),'focusable','Раздвинуть или собрать обложку')+gutter('210 × 297 мм　　 /　　 Ø 23,1 мм');
-    case 7:return cover(false)+btn('toggle','<span class="flip">'+pic(event.slug,'face')+pic('card'+choice,'reverse')+'</span>','souvenir','Перевернуть афишу');
-    case 8:return btn('spin',record(),'turntable','Крутить винил')+btn('card',pic('card'+choice),'last-card paper','Рассмотреть открытку');
+    case 7:return cover(false)+btn('toggle','<span class="flip">'+insert('face')+insert('reverse',true)+'</span>','souvenir','Перевернуть афишу');
+    case 8:return btn('spin',record(),'turntable','Крутить винил')+btn('card',insert('postcard',true),'last-card paper','Рассмотреть открытку');
   }
 }
 function art(){
@@ -85,7 +100,7 @@ function art(){
 }
 function words(){
   const [title,sub,copy,back,next] = chapters[step];
-  const eyebrow = step===1 ? 'Авторская концепция　 /　 2026' :
+  const eyebrow = step===1 ? 'Фриланс　 /　 2026' :
     step===2 ? 'Вкладыш　 /　 96 × 216 мм' :
     step===5 ? dot+'Пятница и суббота <span>19 из 52 блюд</span>' :
     step===3 ? (detail ? dot+event.hour : '') : dot+event.title+'　 /　 '+event.date;

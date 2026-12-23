@@ -59,7 +59,10 @@ nav span{font:500 22rem/1 var(--mono);letter-spacing:.01em;white-space:pre}
 .book img{position:absolute;inset:0;height:100%;transition:transform var(--travel)}
 .book .sheet{top:.3%;box-shadow:0 3rem 0 #251d17,0 6rem 0 #12182b,var(--shadow)}
 .book .front{filter:drop-shadow(-1rem 4rem 4rem #11070088)}
-.book .insert{inset:-4.72% auto auto 43.683%;width:45.714%;height:72.727%}
+.book .insert{inset:-4.72% auto auto 43.683%;width:45.714%;height:72.727%;transition:transform var(--travel)}
+.issue-date{display:block;position:absolute;right:2.25%;top:95.1111%;width:29%;height:auto;fill:#101d39;font:500 28px/1 var(--mono);letter-spacing:0;pointer-events:none}
+.issue-date.verso{top:90.5556%}
+.postcard{display:block;position:relative;width:100%}
 .paper,.spread,.excerpt,.scroll{box-shadow:var(--shadow)}
 .paper:after,.excerpt:after,.spread:after,.flip:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(74deg,#ffe0b222 4%,transparent 55%,#52140018 96%)}
 [data-step="1"].on .book{width:604rem;left:565rem;top:563rem;transform:translate(-50%,-50%) rotate(-5.4deg)}
@@ -81,6 +84,11 @@ nav span{font:500 22rem/1 var(--mono);letter-spacing:.01em;white-space:pre}
 .detail .flyer:not(.current){transform:translate(calc(var(--x) + var(--away)*360rem),calc(var(--y) + 20rem)) translate(-50%,-50%) rotate(var(--r)) scale(.72);opacity:0;pointer-events:none;transition-delay:0s}
 .size{position:absolute;font-size:19rem;top:987rem;text-align:center;left:695rem;width:1200rem;text-shadow:0 2px 6px #100300}
 .spread{width:1120rem;top:536rem;left:1300rem;transform:translate(-50%,-50%) rotate(-3deg);display:flex}
+/* The printed band spans the fold. Only its left half appears on the kitchen page. */
+.menu-band{position:absolute;left:35.77778%;top:.62539%;width:28.44444%;height:12.07004%;overflow:hidden;pointer-events:none}
+.menu-band svg{display:block;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);background:linear-gradient(90deg,#f95026,#f64d27 19%,#f14c26 40%,#e14722 46.25%,#cb4120 48.125%,#ae3519 49.5%,#c13a1f 50%,#de4521 51%,#eb4824 53%,#fa5128 62%,#ff542a 75%,#ff542a)}
+.excerpt .menu-band{left:auto;right:0}
+.excerpt .menu-band svg{width:200%}
 .spread button,.excerpt button{position:absolute;inset:0 50% 0 0}
 .spread button+button{inset:0 0 0 50%}
 .reader{position:absolute;left:905rem;top:60rem;width:730rem;transition:opacity 340ms,transform 330ms var(--curve)}
@@ -105,7 +113,7 @@ nav span{font:500 22rem/1 var(--mono);letter-spacing:.01em;white-space:pre}
 [data-step="7"] .book{width:580rem;left:1090rem;top:623rem;transform:translate(-50%,-50%) rotate(-11deg)}
 .souvenir{width:390rem;aspect-ratio:4/9;left:1340rem;top:535rem;transform:translate(-50%,-50%) rotate(4deg);perspective:2250rem}
 .flip{display:block;height:100%;width:100%;transform-style:preserve-3d;transition:transform 1050ms cubic-bezier(.38,.06,.2,1);box-shadow:var(--shadow)}
-.flip img{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .face{transform:translateZ(.2px)}
 .reverse{transform:rotateY(180deg) translateZ(.2px)}
 .on .flip{transform:rotateY(180deg)}
