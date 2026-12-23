@@ -1,4 +1,4 @@
-import {renderMenu, fragment} from './food.js';
+import {renderMenu} from './food.js';
 
 const $ = s => document.querySelector(s);
 const main = $('#case'), scene = $('#scene'), story = $('#story'), actions = $('#actions'), nav = $('nav');
@@ -74,7 +74,7 @@ function contents(){
     case 2:return btn('toggle',cover(),'focusable','Вытянуть или вставить афишу');
     case 3:return shows.map(flyer).join('');
     case 4:return '<div class="spread">'+pic('spread')+btn('kitchen','','','Читать кухню')+btn('bar','','','Читать бар')+'</div>'+gutter('420 × 297 мм');
-    case 5:return '<div class="late-bg">'+record()+pic(event.slug,'small-poster paper')+'</div><div class="excerpt">'+fragment()+btn('late','','','Показать все 19 блюд')+'</div>';
+    case 5:return '<div class="late-bg">'+record()+pic(event.slug,'small-poster paper')+'</div><div class="excerpt">'+pic('spread','kitchen-sheet')+btn('late','','','Показать все 19 блюд')+'</div>';
     case 6:return btn('toggle',cover(),'focusable','Раздвинуть или собрать обложку')+gutter('210 × 297 мм　　 /　　 Ø 23,1 мм');
     case 7:return cover(false)+btn('toggle','<span class="flip">'+pic(event.slug,'face')+pic('card'+choice,'reverse')+'</span>','souvenir','Перевернуть афишу');
     case 8:return btn('spin',record(),'turntable','Крутить винил')+btn('card',pic('card'+choice),'last-card paper','Рассмотреть открытку');
@@ -147,7 +147,14 @@ function playPoster(){
   }
   if(choice===0)move(item.querySelector('.swirl img'),['none','scale(1.254) rotate(-8.5deg)','scale(1.445) rotate(-15.7deg)','scale(1.17) rotate(-5.65deg)','none'],1620);
   else if(choice===1){
-    const a=item.querySelector('.stripes img').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:1780,easing:'cubic-bezier(.32,0,.27,1)'});a.id='print';
+    // Move along the printed lines so the disc stays aligned with the poster.
+    const a=item.querySelector('.stripes img').animate([
+      {transform:'translateX(0)',easing:'ease-in-out'},
+      {transform:'translateX(6%)',offset:.44,easing:'ease-in-out'},
+      {transform:'translateX(-1.3%)',offset:.82,easing:'ease-in-out'},
+      {transform:'translateX(0)'}
+    ],{duration:1440,delay:150});
+    a.id='print';
   }else item.querySelectorAll('.word').forEach((w,i)=>move(w,['none','translateX('+(i===1?4:-4.8)+'%)','translateX('+(i===1?-1.6:1.8)+'%)','translateX(-.45%)','none'],1220,i*110));
 }
 function selectPoster(i,instant=false){

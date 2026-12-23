@@ -90,9 +90,13 @@ nav span{font:500 22rem/1 var(--mono);letter-spacing:.01em;white-space:pre}
 .reader-head svg{margin-left:.35em}
 .scroll{max-height:880rem;overflow-y:auto;overscroll-behavior:contain;background:#f8ebd4;color:#101d39;scrollbar-width:thin;scrollbar-color:#df542a #f8ebd4;outline-offset:2px}
 .reading .tray{opacity:.16;transform:scale(.97)}
-.late-bg .record{width:990rem;left:1430rem;top:322rem;transform:translate(-50%,-50%) rotate(15deg)}
-.small-poster{width:314rem;left:799rem;top:132rem;transform:rotate(-9deg)}
-.excerpt{top:675rem;left:1285rem;width:926rem;transform:translate(-50%,-50%) rotate(-4.8deg)}
+/* The left page of the open spread is the complete Kitchen sheet.
+   Reuse the decoded spread from step 04 instead of fetching another image. */
+.late-bg .record{width:766rem;left:1444rem;top:434rem;transform:translate(-50%,-50%) rotate(10deg)}
+.small-poster{width:203rem;left:1406rem;top:562rem;transform:rotate(8deg)}
+.excerpt{top:126rem;left:755rem;width:562rem;aspect-ratio:1930/2743;transform:rotate(-5deg);background:#eddfc6}
+.excerpt .kitchen-sheet{object-fit:cover;object-position:left center;height:100%}
+.excerpt:after{pointer-events:none}
 .excerpt button{right:0;width:100%;height:100%;touch-action:none}
 [data-step="6"] .book{width:554rem;left:502rem;top:558rem;transform:translate(-50%,-50%) rotate(-3.4deg)}
 [data-step="6"].on .sheet{transform:translate(-44.225%,0)}
@@ -105,14 +109,14 @@ nav span{font:500 22rem/1 var(--mono);letter-spacing:.01em;white-space:pre}
 .face{transform:translateZ(.2px)}
 .reverse{transform:rotateY(180deg) translateZ(.2px)}
 .on .flip{transform:rotateY(180deg)}
-.turntable{position:absolute;width:1480rem;left:776rem;top:-171rem;aspect-ratio:1;border-radius:50%}
+.turntable{position:absolute;width:934rem;left:922rem;top:73rem;aspect-ratio:1;border-radius:50%}
 .record{display:block;width:100%;aspect-ratio:1;box-shadow:var(--shadow);border-radius:50%;container-type:inline-size;pointer-events:none}
 .label{position:absolute;inset:33.31%;background:var(--accent);color:#101d39;border-radius:50%;font:500 1.6cqw/1 var(--mono);text-transform:uppercase;letter-spacing:.01em}
 .label:before{content:"";position:absolute;inset:3.6%;border:1px solid #101d39a3;border-radius:50%}
 .label i{position:absolute;white-space:nowrap;font-style:normal;left:50%;top:14%;transform:translate(-50%,-50%)}
 .label i:nth-of-type(2){top:85%}.label i:nth-of-type(3){left:16%;top:50%}.label i:nth-of-type(4){left:83%;top:50%}
 .label img{position:absolute;inset:26%;width:48%}
-.last-card{width:344rem;left:790rem;top:157rem;transform:rotate(-6.7deg)}
+.last-card{width:344rem;left:760rem;top:150rem;transform:rotate(-6.7deg)}
 noscript{display:block;font-size:18px;margin:10%}
 @media(hover:hover){
   nav button:hover,#actions button:hover,.schedule button:hover,.exit:hover,header a:hover{color:#ffad87}
@@ -144,8 +148,7 @@ noscript{display:block;font-size:18px;margin:10%}
   p,.detail p{font-size:16.2rem;line-height:1.28;margin-top:15rem;max-width:338rem}
   #actions,.detail #actions,[data-step="8"] #actions{top:auto;bottom:98rem;min-height:54rem;justify-content:space-between;font-size:16.5rem;gap:10rem}
   #actions button{min-height:54rem}
-  #actions:empty{pointer-events:none}
-#actions .active:after{height:2rem;bottom:6rem}
+  #actions .active:after{height:2rem;bottom:6rem}
   nav{bottom:max(21rem,env(safe-area-inset-bottom));min-height:67rem;font-size:15.3rem}
   [data-step="2"] nav{font-size:15.3rem}
   nav button+span{position:absolute;left:50%;transform:translateX(-50%)}
@@ -182,10 +185,9 @@ noscript{display:block;font-size:18px;margin:10%}
   .scroll{max-height:none}
   .reading #story{display:none}
   .reading .tray{opacity:.05}
-  .late-bg .record{width:370rem;left:253rem;top:132rem}
-  .small-poster{width:126rem;left:33rem;top:69rem}
-  [data-event="1"] .small-poster,[data-event="2"] .small-poster{width:101rem;top:61rem}
-  .excerpt{top:321rem;left:195rem;width:354rem}
+  .late-bg .record{width:254rem;left:242rem;top:206rem}
+  .small-poster{width:85rem;left:223rem;top:250rem}
+  .excerpt{top:120rem;left:26rem;width:176rem}
   [data-step="6"] .book{width:225rem;left:195rem;top:250rem;transform:translate(-50%,-50%) rotate(-4.7deg)}
   [data-step="6"].on .sheet{transform:translate(-93.33%,4%)}
   [data-step="6"].on .front{transform:translate(59.55%,.3%)}
@@ -193,8 +195,8 @@ noscript{display:block;font-size:18px;margin:10%}
   [data-step="6"] .size{top:435rem}
   [data-step="7"] .book{width:238rem;left:160rem;top:279rem;transform:translate(-50%,-50%) rotate(-10deg)}
   .souvenir{width:179rem;top:266rem;left:222rem;perspective:1170rem}
-  .turntable{width:468rem;left:36rem;top:2rem}
-  .last-card{width:143rem;top:101rem;left:25rem}
+  .turntable{width:316rem;left:56rem;top:87rem}
+  .last-card{width:125rem;top:148rem;left:32rem}
   [data-step="8"] #story{bottom:128rem}
 }
 @media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 6/5){
