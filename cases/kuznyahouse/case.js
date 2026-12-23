@@ -41,11 +41,27 @@ const icons = {
   flip:'M7 16c-8 0-6-9 5-9s13 9 5 9H9m4-4-4 4 4 4'
 };
 const icon = id => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[id]+'" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const pic = (file,cl='') => '<img draggable="false" alt="" class="'+cl+'" src="./art/'+file+'.webp">';
+// Keep the original artwork available for large high-density screens.
+const variants = {
+  cover: [1152,1662,'(max-aspect-ratio: 6/5) 126vw, (max-width: 760px) 116vw, 59vw'],
+  spread: [2250,3860,'(max-aspect-ratio: 6/5) 92vw, (max-width: 760px) 92vw, 59vw'],
+  vinyl: [1440,2310,'(max-aspect-ratio: 6/5) 120vw, (max-width: 760px) 120vw, 64vw']
+};
+function source(file){
+  const src='./art/'+file+'.webp';
+  if(!variants[file])return {src};
+  const [small,large,sizes]=variants[file];
+  return {src,sizes,srcset:'./art/'+file+'-'+small+'.webp '+small+'w, '+src+' '+large+'w'};
+}
+function pic(file,cl=''){
+  const {src,srcset,sizes}=source(file);
+  const responsive=srcset?' sizes="'+sizes+'" srcset="'+srcset+'"':'';
+  return '<img draggable="false" alt="" class="'+cl+'"'+responsive+' src="'+src+'">';
+}
 const btn = (cmd,label,cl='',aria='') => '<button type="button" data-act="'+cmd+'" class="'+cl+'" '+(aria?'aria-label="'+aria+'"':'')+'>'+label+'</button>';
 const dot = '<b class="dot"></b>';
 const record = () => '<span class="record">'+pic('vinyl')+'<span class="label"><i>'+event.title+'</i><i>KH　/　0'+(choice+1)+'</i><i>А</i><i>33⅓</i>'+pic('star'+choice)+'</span></span>';
-const cover = (insert=true) => '<span class="book">'+pic('navy','sheet')+(insert?pic(event.slug,'insert paper'):'')+pic('cover','front')+'</span>';
+const cover = (insert=true) => '<span class="book">'+pic('navy-810','sheet')+(insert?pic(event.slug,'insert paper'):'')+pic('cover','front')+'</span>';
 const flyer = (e,i) => btn('show'+i, pic('base'+i)+
   (i===0 ? '<span class="swirl">'+pic('art')+'</span>' :
    i===1 ? '<span class="stripes">'+pic('disc')+'</span>' :
@@ -109,6 +125,7 @@ function enter(n,open=false,flipped=false){
   main.dataset.event=choice;
   $('.reader')?.remove();
   art();words();
+  if(step>1)warmNext();
   if(detail) selectPoster(choice,true);
   if(n>1||!reduced.matches){
     animate(scene,[{opacity:0},{opacity:1}],410);
@@ -136,6 +153,7 @@ function playPoster(){
 function selectPoster(i,instant=false){
   if(detail&&!instant){if(i===choice)playPoster();return}
   detail=true;choice=i;event=shows[i];
+  warmNext();
   main.dataset.event=i;main.style.setProperty('--accent',event.color);
   const selected=$('.f'+i);
   document.querySelectorAll('.flyer').forEach((el,j)=>{
@@ -226,9 +244,25 @@ addEventListener('keydown',e=>{
   }else if(e.key==='ArrowLeft') run('back');
   else if(e.key==='ArrowRight') run('next');
 });
-enter(1);
-window.addEventListener('load',()=>{
-  for(const name of ['base0','base1','base2','art','disc','star0','star1','star2','nola0','nola1','nola2','spread','vinyl']){
-    const asset = new Image();asset.fetchPriority='low';asset.src='./art/'+name+'.webp';
+// Load in reading order. Do not compete with the first scene or
+// download a full menu and a record for visitors who only see the cover.
+const warmed=new Map();
+function warm(...files){
+  for(const file of files){
+    if(warmed.has(file))continue;
+    const img=new Image();
+    img.fetchPriority='low';
+    const {src,srcset,sizes}=source(file);
+    if(srcset){img.sizes=sizes;img.srcset=srcset}
+    img.src=src;
+    warmed.set(file,img);
   }
-});
+}
+function warmNext(){
+  if(step<=2)warm('base0','base1','base2','art','disc','star0','star1','star2','nola0','nola1','nola2');
+  if(step===2||step===3)warm('spread');
+  if((step===3&&detail)||step===4)warm(event.slug,'vinyl');
+  if(step===5||step===6)warm('card'+choice);
+}
+enter(1);
+window.addEventListener('load',warmNext,{once:true});

@@ -32,9 +32,36 @@ function showMapSide(card,animate){
  spot.setAttribute('aria-label',card?'Сравнить с картой':'Перенести Стрелку на визитку');
  if(!animate){void atlas.offsetWidth;atlas.classList.remove('jump')}
 }
+// Hidden slides stay lazy. Prepare the next slide once the current one is ready.
+// The map and the card are two states of the same section.
+const backgrounds={
+ atlas:['next-blue.svg','back-blue.svg'],
+ sides:['back-light.svg','drawing.webp'],
+ light:['tick.svg']
+};
+const prepared=new Map();
+function prepare(section,priority){
+ if(!section)return;
+ for(const file of backgrounds[section.id]||[]){
+   if(prepared.has(file))continue;
+   const asset=new Image();
+   asset.fetchPriority=priority;
+   asset.src='./art/'+file;
+   prepared.set(file,asset);
+ }
+ for(const img of section.querySelectorAll('img[loading]')){
+   img.fetchPriority=priority;
+   img.loading='eager';
+ }
+}
+function warmNext(){
+ const next=pages[current+1];
+ if(next!==pages[current])prepare(next,'low');
+}
 function navigate(number,init=false){
  if(number<1||number>8||(!init&&number===current))return;
  const from=pages[current],to=pages[number],reveal=to===from&&to===atlas;
+ prepare(to,'high');
  for(const node of new Set(pages.slice(1))){
    node.getAnimations().forEach(anim=>anim.cancel());
    node.classList.toggle('live',node===to||node===from);
@@ -49,6 +76,7 @@ function navigate(number,init=false){
    anim.onfinish=()=>{if(from.inert)from.classList.remove('live')};
  }else if(to!==from)from.classList.remove('live');
  current=number;
+ if(number!==1||document.readyState==='complete')warmNext();
  const status=words[number]+', экран '+number+' из 8';
  $('#announce').textContent=status;
  document.title='Русло — '+words[number]+' · Визитка студии картографии';
@@ -57,6 +85,7 @@ function navigate(number,init=false){
 }
 function fromHash(){const step=Number(location.hash.slice(1));navigate(Number.isInteger(step)&&step>=1&&step<=8?step:1,true)}
 window.addEventListener('hashchange',fromHash);
+window.addEventListener('load',warmNext,{once:true});
 fromHash();
 
 function flip(){
