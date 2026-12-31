@@ -22,14 +22,14 @@
     const label=buttons[n].getAttribute('aria-label').replace('Развернуть · ','');
     $('#caption').textContent=image.alt=label;
     $('.folio').textContent=String(n+1).padStart(2,'0')+' / '+buttons.length;
-    image.src='/cases/podpisnye/ed61/'+buttons[n].dataset.open+'.webp';
+    image.src=buttons[n].closest('.sheet').querySelector('.leaf').src;
   }
   function open(i){
     origin=buttons[i];show(i);viewer.showModal();$('[data-close]').focus({preventScroll:true})
   }
   buttons.forEach((button,i)=>{
     button.onclick=()=>open(i);
-    button.closest('.sheet').querySelectorAll('figure,.cover>img').forEach(pic=>{pic.onclick=()=>open(i)});
+
   });
   $('[data-next]').onclick=()=>show(n+1);$('[data-prev]').onclick=()=>show(n-1);
   $('[data-close]').onclick=()=>viewer.close();
@@ -56,6 +56,21 @@
     if(Math.abs(dx)>55&&Math.abs(dx)>1.5*Math.abs(dy)){e.preventDefault();show(n+(dx<0?1:-1))}
     start=null;
   },{passive:false});
+  const reader=$('.reader'), publication=$('.publication');
+  const sheets=Array.from(document.querySelectorAll('.sheet'));
+  reader.hidden=false;
+  reader.addEventListener('click',()=>{
+    const top=$('.locator').getBoundingClientRect().bottom+10;
+    const anchor=sheets.find(s=>s.getBoundingClientRect().bottom>top)||sheets.at(-1);
+    const before=anchor.getBoundingClientRect().top;
+    const reading=publication.classList.toggle('reading');
+    reader.setAttribute('aria-pressed',String(reading));
+    const now=anchor.getBoundingClientRect();
+    const target=Math.max(top-now.height+100,before);
+    window.scrollBy({top:now.top-target,behavior:'instant'});
+    progress();
+  });
+
   const trigger=$('.profile-trigger'),profile=$('.profile-viewer'),portrait=profile.querySelector('img');
   trigger.disabled=false;trigger.onclick=()=>{portrait.src=portrait.dataset.src;profile.showModal()};
   profile.querySelector('button').onclick=()=>profile.close();
