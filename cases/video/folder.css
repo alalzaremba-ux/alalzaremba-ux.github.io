@@ -1,0 +1,10 @@
+/* The published homepage controls visibility and keyboard navigation. */
+.az-art.az-video{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1.6fr);grid-template-rows:1fr 1fr;gap:5px;background:var(--paper);isolation:isolate}
+.az-art.az-video img,.az-art.az-video video{display:block;width:100%;height:100%;object-fit:cover;min-height:0;min-width:0}
+.az-art.az-video>img:nth-child(2){grid-column:2;grid-row:1/3;object-position:48% 35%}
+.az-still{position:relative;min-height:0;min-width:0;border-radius:4px;overflow:hidden;background:#0f393e}
+.az-still video{position:absolute;inset:0;opacity:0;transition:opacity .14s}
+.az-still.is-live video{opacity:1}
+.az-still span{position:absolute;bottom:9px;left:9px;background:#171a1bbf;color:white;display:grid;place-items:center;width:32px;height:32px;border-radius:50%}
+.az-still span svg{width:16px;height:16px}
+@media(prefers-reduced-motion: reduce){.az-still video{transition:none}}
