@@ -20,9 +20,11 @@
   function show(idx){
     n=(idx+buttons.length)%buttons.length;zoom(false);
     const label=buttons[n].getAttribute('aria-label').replace('Развернуть · ','');
-    $('#caption').textContent=image.alt=label;
+    const sheet=buttons[n].closest('.sheet'),caption=$('#caption');
+    caption.classList.toggle('visually-hidden',sheet.hasAttribute('data-chapter'));
+    caption.textContent=image.alt=label;
     $('.folio').textContent=String(n+1).padStart(2,'0')+' / '+buttons.length;
-    image.src=buttons[n].closest('.sheet').querySelector('.leaf').src;
+    image.src=sheet.querySelector('.leaf').src;
   }
   function open(i){
     origin=buttons[i];show(i);viewer.showModal();$('[data-close]').focus({preventScroll:true})
